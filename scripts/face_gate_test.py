@@ -9,8 +9,9 @@ import subprocess
 import cv2
 import numpy as np
 from engine.faces import _imread_u, get_restorer
+from engine.paths import get_tools
 
-FF = Path(r"C:\Users\bosya\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffmpeg.exe")
+FF = get_tools().ffmpeg
 r = get_restorer()
 
 # скан кадров: где GFPGAN вообще детектит лицо и какое оно

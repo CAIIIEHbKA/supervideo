@@ -1,8 +1,13 @@
 import subprocess
+import sys
 from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
-FF = Path(r"C:\Users\bosya\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffmpeg.exe")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from engine.paths import get_tools   # noqa: E402
+
+FF = get_tools().ffmpeg
 old_v = next(Path("out_user").glob("*.mp4"))
 new_v = next(Path("out_t3").glob("*.mp4"))
 subprocess.run([str(FF), "-hide_banner", "-loglevel", "error", "-y", "-ss", "12.7",

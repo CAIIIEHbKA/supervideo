@@ -119,6 +119,9 @@ python -m venv .venv
 .venv\Scripts\pythonw.exe -m app.main
 ```
 
+Или просто `run.bat` — он запускает приложение из исходников без консоли.
+Служебные скрипты сборки и проверок описаны в [scripts/README.md](scripts/README.md).
+
 Движок можно гонять из консоли:
 
 ```bat
