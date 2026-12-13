@@ -7,7 +7,7 @@
 аккуратно восстанавливает лица. Всё считается **локально** — видео никуда не
 загружается.
 
-![version](https://img.shields.io/badge/version-1.0.1-2563eb)
+![version](https://img.shields.io/badge/version-1.0.2-2563eb)
 ![platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4)
 ![license](https://img.shields.io/badge/license-MIT-10b981)
 ![python](https://img.shields.io/badge/Python-3.13-3776ab)
@@ -64,7 +64,7 @@
 
 ## Установка
 
-1. Скачайте `SuperVideo_Setup_v1.0.1.exe` из [Releases](https://github.com/CAIIIEHbKA/supervideo/releases).
+1. Скачайте `SuperVideo_Setup_v1.0.2.exe` из [Releases](https://github.com/CAIIIEHbKA/supervideo/releases).
 2. Запустите установщик (Windows SmartScreen может предупредить — сборка не подписана).
 3. При первом запуске откроется окно **«Компоненты SuperVideo»** — нажмите
    **«Установить выбранное»**. Скачается около 4 ГБ: FFmpeg, RealESRGAN, RIFE,

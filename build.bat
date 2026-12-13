@@ -79,6 +79,6 @@ echo.
 
 echo Build complete!
 echo.
-echo Installer created: dist\SuperVideo_Setup_v1.0.1.exe
+echo Installer created: dist\SuperVideo_Setup_v1.0.2.exe
 echo.
 pause

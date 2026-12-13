@@ -18,6 +18,8 @@ WEIGHTS_DIR = WEIGHTS
 GFPGAN_URL = ("https://github.com/TencentARC/GFPGAN/releases/download/"
               "v1.3.4/GFPGANv1.4.pth")
 GFPGAN_FILE = "GFPGANv1.4.pth"
+DETECTOR_FILE = "detection_Resnet50_Final.pth"
+PARSER_FILE = "parsing_parsenet.pth"
 
 _restorer = None
 _lock = threading.Lock()
@@ -138,6 +140,27 @@ def _ensure_weight() -> str:
     return str(target)
 
 
+def _verify_face_models() -> None:
+    """Проверить все три файла моделей до создания GFPGANer.
+
+    Иначе facexlib сам попытается скачать недостающий детектор: в оконной
+    сборке (sys.stdout = None) ``print('Downloading…')`` падает с
+    ``'NoneType' object has no attribute 'write'``, и пользователь видит
+    загадочную ошибку вместо «установите модели».
+    """
+    files = (
+        (WEIGHTS_DIR / GFPGAN_FILE, 10_000_000),
+        (FACE_MODELS / DETECTOR_FILE, 1_000_000),
+        (FACE_MODELS / PARSER_FILE, 1_000_000),
+    )
+    missing = [path.name for path, minimum in files
+               if not path.is_file() or path.stat().st_size < minimum]
+    if missing:
+        raise FaceEngineError(
+            "Не установлены модели лиц: " + ", ".join(missing) +
+            ". Откройте «Компоненты» и установите (или переустановите) GFPGAN.")
+
+
 def get_restorer():
     """Ленивая загрузка GFPGANer (один раз на процесс)."""
     global _restorer
@@ -154,10 +177,8 @@ def get_restorer():
                 f"{e}. Откройте «Компоненты» и переустановите его."
             ) from e
         _pin_face_model_dir()
-        try:
-            weight = _ensure_weight()
-        except OSError as e:
-            raise FaceEngineError(f"Не удалось прочитать модель GFPGAN: {e}") from e
+        _verify_face_models()
+        weight = str(WEIGHTS_DIR / GFPGAN_FILE)
         use_half = False
         device = None
         try:

@@ -8,6 +8,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+from engine.applog import ensure_streams
+
+ensure_streams()
+
 from PySide6.QtCore import QLockFile, QTimer
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QMessageBox

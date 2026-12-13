@@ -2,7 +2,7 @@
 ; Автоматическое улучшение домашних видео с помощью AI
 
 #define MyAppName "SuperVideo"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "SuperVideo"
 #define MyAppURL "https://github.com/yourusername/supervideo"
 #define MyAppExeName "SuperVideo.exe"

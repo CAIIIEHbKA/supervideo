@@ -37,7 +37,7 @@ def version_from_installer() -> str:
     try:
         text = ISS.read_text(encoding="utf-8-sig")
     except OSError:
-        return "1.0.1"
+        return "1.0.2"
     match = re.search(r'#define\s+MyAppVersion\s+"([^"]+)"', text)
     return match.group(1) if match else "1.0.1"
 
