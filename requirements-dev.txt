@@ -1,0 +1,6 @@
+# Зависимости для сборки и скриптов документации (не нужны для запуска).
+-r requirements.txt
+Pillow>=10
+cairosvg>=2.7
+pyinstaller>=6.6
+pefile>=2023.2.7

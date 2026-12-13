@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "components": [
+    {
+      "id": "ffmpeg",
+      "title": "FFmpeg",
+      "description": "Чтение, обработка и запись видео.",
+      "url": "https://github.com/GyanD/codexffmpeg/releases/download/9.0.2/ffmpeg-9.0.2-essentials_build.zip",
+      "sha256": "60f467265b1e312373dbcd92200c2618a74850f98d3d078e94296bb3fa2047ba",
+      "size": 114768076,
+      "marker": "ffmpeg.exe",
+      "target": "tools/ffmpeg",
+      "required": ["bin/ffmpeg.exe", "bin/ffprobe.exe"]
+    },
+    {
+      "id": "realesrgan",
+      "title": "RealESRGAN",
+      "description": "AI-апскейл кадров и моделей восстановления деталей.",
+      "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip",
+      "sha256": "abc02804e17982a3be33675e4d471e91ea374e65b70167abc09e31acb412802d",
+      "size": 45474481,
+      "marker": "realesrgan-ncnn-vulkan.exe",
+      "target": "tools/realesrgan",
+      "required": ["realesrgan-ncnn-vulkan.exe", "models/realesrgan-x4plus.param", "models/4x-UltraSharp.param", "models/4x-UltraSharp.bin"],
+      "artifacts": [
+        {"url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip", "sha256": "abc02804e17982a3be33675e4d471e91ea374e65b70167abc09e31acb412802d", "size": 45474481, "required": ["realesrgan-ncnn-vulkan.exe", "models/realesrgan-x4plus.param"]},
+        {"url": "https://huggingface.co/Kim2091/UltraSharp/resolve/main/NCNN/4x-UltraSharp-fp16.bin", "sha256": "713ce69a8642b1907cc24da7573560dcc933faf0c74e48ab0b3b379245618701", "size": 33424520, "path": "models/4x-UltraSharp.bin"},
+        {"url": "https://huggingface.co/Kim2091/UltraSharp/resolve/main/NCNN/4x-UltraSharp-fp16.param", "sha256": "0332002123306541c803cd675280eee7f9cdd96f0804a47129f86ebbf9ed4174", "size": 165579, "path": "models/4x-UltraSharp.param"}
+      ]
+    },
+    {
+      "id": "rife",
+      "title": "RIFE",
+      "description": "Интерполяция кадров для плавности движения.",
+      "url": "https://github.com/nihui/rife-ncnn-vulkan/releases/download/20221029/rife-ncnn-vulkan-20221029-windows.zip",
+      "sha256": "d8e4d772d26cd8006ef0ad0bc82eb191b53c68677d1ae2f42506d74cbbbea606",
+      "size": 431540241,
+      "marker": "rife-ncnn-vulkan.exe",
+      "target": "tools/rife",
+      "required": ["rife-ncnn-vulkan.exe", "rife/flownet.bin"]
+    },
+    {
+      "id": "pytorch",
+      "title": "PyTorch",
+      "description": "PyTorch с CUDA 12.8, torchvision и библиотеки для AI-обработки лиц.",
+      "marker": "__init__.py",
+      "target": "face",
+      "required": ["torch/__init__.py", "torchvision/__init__.py", "numpy/__init__.py", "torch/lib/cudart64_12.dll"],
+      "artifacts": [
+        {"url": "https://download.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp313-cp313-win_amd64.whl", "sha256": "6f367e62fd81b75cdf23ca4b75ced834d2db2cf98d1588ac935bde345de9de23", "size": 2753196039, "package": "torch"},
+        {"url": "https://download.pytorch.org/whl/cu128/torchvision-0.26.0%2Bcu128-cp313-cp313-win_amd64.whl", "sha256": "0232cb219927a52d6c98ff202f32d1cdf4802c2195a85fc1f1a0c1b0b4983a4d", "size": 9649962, "package": "torchvision"},
+        {"url": "https://files.pythonhosted.org/packages/cb/3b/d58c12eafcb298d4e6d0d40216866ab15f59e55d148a5658bb3132311fcf/numpy-2.2.6-cp313-cp313-win_amd64.whl", "sha256": "b0544343a702fa80c95ad5d3d608ea3599dd54d4632df855e4c8d24eb6ecfa1c", "size": 12610885, "package": "numpy"},
+        {"url": "https://files.pythonhosted.org/packages/89/ec/00d68c4ddfedfe64159999e5f8a98fb8442729a63e2077eb9dcd89623d27/filelock-3.17.0-py3-none-any.whl", "sha256": "533dc2f7ba78dc2f0f531fc6c4940addf7b70a481e269a5a3b93be94ffbe8338", "size": 16164, "package": "filelock"},
+        {"url": "https://files.pythonhosted.org/packages/26/9f/ad63fc0248c5379346306f8668cda6e2e2e9c95e01216d2b8ffd9ff037d0/typing_extensions-4.12.2-py3-none-any.whl", "sha256": "04e5ca0351e0f3f85c6853954072df659d0d13fac324d0072316b67d7794700d", "size": 37438, "package": "typing_extensions"},
+        {"url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl", "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5", "size": 6299353, "package": "sympy"},
+        {"url": "https://files.pythonhosted.org/packages/54/21/f43f0a1fa8b06b32812e0975981f4677d28e0f3271601dc88ac5a5b83220/setuptools-78.1.0-py3-none-any.whl", "sha256": "3e386e96793c8702ae83d17b853fb93d3e09ef82ec62722e61da5cd22376dcd8", "size": 1256108, "package": "setuptools"},
+        {"url": "https://files.pythonhosted.org/packages/3b/ad/285c556747d34c399f332ba7c1a595ba245796ef3e22eae190f5364bb62b/pillow-11.1.0-cp313-cp313-win_amd64.whl", "sha256": "593c5fd6be85da83656b93ffcccc2312d2d149d251e98588b14fbc288fd8909c", "size": 2626304, "package": "PIL"},
+        {"url": "https://files.pythonhosted.org/packages/b9/54/dd730b32ea14ea797530a4479b2ed46a6fb250f682a9cfb997e968bf0261/networkx-3.4.2-py3-none-any.whl", "sha256": "df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f", "size": 1723263, "package": "networkx"},
+        {"url": "https://files.pythonhosted.org/packages/bd/0f/2ba5fbcd631e3e88689309dbe978c5769e883e4b84ebfe7da30b43275c5a/jinja2-3.1.5-py3-none-any.whl", "sha256": "aba0f4dc9ed8013c424088f68a5c226f7d6097ed89b246d7749c2ec4175c6adb", "size": 134596, "package": "jinja2"},
+        {"url": "https://files.pythonhosted.org/packages/e2/94/758680531a00d06e471ef649e4ec2ed6bf185356a7f9fbfbb7368a40bd49/fsspec-2025.2.0-py3-none-any.whl", "sha256": "9de2ad9ce1f85e1931858535bc882543171d197001a0a5eb2ddc04f1781ab95b", "size": 184484, "package": "fsspec"},
+        {"url": "https://files.pythonhosted.org/packages/29/88/07df22d2dd4df40aba9f3e402e6dc1b8ee86297dddbad4872bd5e7b0094f/MarkupSafe-3.0.2-cp313-cp313-win_amd64.whl", "sha256": "e6a2a455bd412959b57a172ce6328d2dd1f01cb2135efda2e4576e8a23fa3b0f", "size": 15603, "package": "markupsafe"},
+        {"url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl", "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c", "size": 536198, "package": "mpmath"}
+      ]
+    },
+    {
+      "id": "gfpgan",
+      "title": "GFPGAN",
+      "description": "Восстановление лиц и модель GFPGAN. Требует PyTorch.",
+      "marker": "__init__.py",
+      "target": "face",
+      "depends_on": ["pytorch"],
+      "required": ["gfpgan/__init__.py", "basicsr/__init__.py", "facexlib/__init__.py", "cv2/__init__.py", "scipy/__init__.py", "filterpy/__init__.py", "numba/__init__.py", "yaml/__init__.py", "PIL/__init__.py", "weights/GFPGANv1.4.pth", "weights/detection_Resnet50_Final.pth", "weights/parsing_parsenet.pth"],
+      "artifacts": [
+        {"url": "https://files.pythonhosted.org/packages/80/a2/84bb50a2655fda1e6f35ae57399526051b8a8b96ad730aea82abeaac4de8/gfpgan-1.3.8-py3-none-any.whl", "sha256": "3d8386df6320aa9dfb0dd4cd09d9f8ed12ae0bbd9b2df257c3d21aefac5d8b85", "size": 52176, "package": "gfpgan"},
+        {"url": "https://files.pythonhosted.org/packages/86/41/00a6b000f222f0fa4c6d9e1d6dcc9811a374cabb8abb9d408b77de39648c/basicsr-1.4.2.tar.gz", "sha256": "b89b595a87ef964cda9913b4d99380ddb6554c965577c0c10cb7b78e31301e87", "size": 172524, "package": "basicsr"},
+        {"url": "https://files.pythonhosted.org/packages/36/7b/2147339dafe1c4800514c9c21ee4444f8b419ce51dfc7695220a8e0069a6/facexlib-0.3.0-py3-none-any.whl", "sha256": "245d58861537b820c616e8b3ef618ccfad2a24724a2d74be2b0542643c01a878", "size": 59624, "package": "facexlib"},
+        {"url": "https://files.pythonhosted.org/packages/a4/7d/f1c30a92854540bf789e9cd5dde7ef49bbe63f855b85a2e6b3db8135c591/opencv_python-4.11.0.86-cp37-abi3-win_amd64.whl", "sha256": "085ad9b77c18853ea66283e98affefe2de8cc4c1f43eda4c100cf9b2721142ec", "size": 39488044, "package": "cv2"},
+        {"url": "https://files.pythonhosted.org/packages/0d/76/77cf2ac1f2a9cc00c073d49e1e16244e389dd88e2490c91d84e1e3e4d126/scipy-1.15.2-cp313-cp313-win_amd64.whl", "sha256": "a5080a79dfb9b78b768cebf3c9dcbc7b665c5875793569f48bf0e2b1d7f68f6f", "size": 40961243, "package": "scipy"},
+        {"url": "https://files.pythonhosted.org/packages/5e/dc/7e04fb31a8f88951db81ac677e3ccb3e09248eda40e6ad52f74fd9370c32/lmdb-1.7.5-cp313-cp313-win_amd64.whl", "sha256": "82a04d5ca2a6a799c8db7f209354c48aebb49ff338530f5813721fc4c68e4450", "size": 99447, "package": "lmdb"},
+        {"url": "https://files.pythonhosted.org/packages/f6/1d/ac8914360460fafa1990890259b7fa5ef7ba4cd59014e782e4ab3ab144d8/filterpy-1.4.5.zip", "sha256": "4f2a4d39e4ea601b9ab42b2db08b5918a9538c168cff1c6895ae26646f3d73b1", "size": 177985, "package": "filterpy"},
+        {"url": "https://files.pythonhosted.org/packages/af/a4/6d3a0f2d3989e62a18749e1e9913d5fa4910bbb3e3311a035baea6caf26d/numba-0.61.2-cp313-cp313-win_amd64.whl", "sha256": "59321215e2e0ac5fa928a8020ab00b8e57cda8a97384963ac0dfa4d4e6aa54e7", "size": 2831846, "package": "numba"},
+        {"url": "https://files.pythonhosted.org/packages/d0/81/e66fc86539293282fd9cb7c9417438e897f369e79ffb62e1ae5e5154d4dd/llvmlite-0.44.0-cp313-cp313-win_amd64.whl", "sha256": "2fb7c4f2fb86cbae6dca3db9ab203eeea0e22d73b99bc2341cdf9de93612e930", "size": 30331193, "package": "llvmlite"},
+        {"url": "https://files.pythonhosted.org/packages/fa/de/02b54f42487e3d3c6efb3f89428677074ca7bf43aae402517bc7cca949f3/PyYAML-6.0.2-cp313-cp313-win_amd64.whl", "sha256": "8388ee1976c416731879ac16da0aff3f63b286ffdd57cdeb95f3f2e085687563", "size": 156446, "package": "yaml"},
+        {"url": "https://files.pythonhosted.org/packages/6a/00/b08f23b7d7e1e14ce01419a467b583edbb93c6cdb8654e54a9cc579cd61f/addict-2.4.0-py3-none-any.whl", "sha256": "249bb56bbfd3cdc2a004ea0ff4c2b6ddc84d53bc2194761636eb314d5cfa5dfc", "size": 3832, "package": "addict"},
+        {"url": "https://files.pythonhosted.org/packages/da/71/ae30dadffc90b9006d77af76b393cb9dfbfc9629f339fc1574a1c52e6806/future-1.0.0-py3-none-any.whl", "sha256": "929292d34f5872e70396626ef385ec22355a1fae8ad29e1a734c3e43f9fbc216", "size": 491326, "package": "future"},
+        {"url": "https://files.pythonhosted.org/packages/37/81/6acd6601f61e31cfb8729d3da6d5df966f80f374b78eff83760714487338/yapf-0.43.0-py3-none-any.whl", "sha256": "224faffbc39c428cb095818cf6ef5511fdab6f7430a10783fdfb292ccf2852ca", "size": 256158, "package": "yapf"},
+        {"url": "https://files.pythonhosted.org/packages/d0/30/dc54f88dd4a2b5dc8a0279bdd7270e735851848b762aeb1c1184ed1f6b14/tqdm-4.67.1-py3-none-any.whl", "sha256": "26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2", "size": 78540, "package": "tqdm"},
+        {"url": "https://files.pythonhosted.org/packages/3b/ad/285c556747d34c399f332ba7c1a595ba245796ef3e22eae190f5364bb62b/pillow-11.1.0-cp313-cp313-win_amd64.whl", "sha256": "593c5fd6be85da83656b93ffcccc2312d2d149d251e98588b14fbc288fd8909c", "size": 2626304, "package": "PIL"},
+        {"url": "https://files.pythonhosted.org/packages/f9/9b/335f9764261e915ed497fcdeb11df5dfd6f7bf257d4a6a2a686d80da4d54/requests-2.32.3-py3-none-any.whl", "sha256": "70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6", "size": 64928, "package": "requests"},
+        {"url": "https://files.pythonhosted.org/packages/c8/19/4ec628951a74043532ca2cf5d97b7b14863931476d117c471e8e2b1eb39f/urllib3-2.3.0-py3-none-any.whl", "sha256": "1cee9ad369867bfdbbb48b7dd50374c0967a0bb7710050facf0dd6911440e3df", "size": 128369, "package": "urllib3"},
+        {"url": "https://files.pythonhosted.org/packages/38/fc/bce832fd4fd99766c04d1ee0eead6b0ec6486fb100ae5e74c1d91292b982/certifi-2025.1.31-py3-none-any.whl", "sha256": "ca78db4565a652026a4db2bcdf68f2fb589ea80d0be70e03929ed730746b84fe", "size": 166393, "package": "certifi"},
+        {"url": "https://files.pythonhosted.org/packages/0e/f6/65ecc6878a89bb1c23a086ea335ad4bf21a588990c3f535a227b9eea9108/charset_normalizer-3.4.1-py3-none-any.whl", "sha256": "d98b1668f06378c6dbefec3b92299716b931cd4e6061f3c875a71ced1780ab85", "size": 49767, "package": "charset_normalizer"},
+        {"url": "https://files.pythonhosted.org/packages/76/c6/c88e154df9c4e1a2a66ccf0005a88dfb2650c1dffb6f5ce603dfbd452ce3/idna-3.10-py3-none-any.whl", "sha256": "946d195a0d259cbba61165e88e65941f16e9b36ea6ddb97f00452bae8b1287d3", "size": 70442, "package": "idna"},
+        {"url": "https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.4.pth", "sha256": "e2cd4703ab14f4d01fd1383a8a8b266f9a5833dacee8e6a79d3bf21a1b6be5ad", "size": 348632874, "path": "weights/GFPGANv1.4.pth"},
+        {"url": "https://github.com/xinntao/facexlib/releases/download/v0.1.0/detection_Resnet50_Final.pth", "sha256": "6d1de9c2944f2ccddca5f5e010ea5ae64a39845a86311af6fdf30841b0a5a16d", "size": 109497761, "path": "weights/detection_Resnet50_Final.pth"},
+        {"url": "https://github.com/xinntao/facexlib/releases/download/v0.2.2/parsing_parsenet.pth", "sha256": "3d558d8d0e42c20224f13cf5a29c79eba2d59913419f945545d8cf7b72920de2", "size": 85331193, "path": "weights/parsing_parsenet.pth"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Python-зависимости приложения (оболочка GUI).
+# Движки (ffmpeg, RealESRGAN, RIFE) и PyTorch/GFPGAN ставятся менеджером
+# компонентов из runtime_manifest.json — см. README.
+PySide6>=6.6

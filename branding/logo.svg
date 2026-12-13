@@ -1,0 +1,50 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Градиентный фон -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#93c5fd;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Фоновый круг -->
+  <circle cx="256" cy="256" r="240" fill="url(#bgGrad)"/>
+  
+  <!-- Символ видео (закруглённый прямоугольник с треугольником play) -->
+  <rect x="140" y="180" width="232" height="152" rx="20" ry="20" fill="white" opacity="0.95"/>
+  
+  <!-- Треугольник play -->
+  <path d="M 220 220 L 220 292 L 300 256 Z" fill="url(#bgGrad)"/>
+  
+  <!-- Искры AI (звёздочки вокруг) -->
+  <g fill="url(#sparkGrad)">
+    <!-- Верхняя левая звезда -->
+    <path d="M 120 140 L 125 155 L 140 160 L 125 165 L 120 180 L 115 165 L 100 160 L 115 155 Z"/>
+    
+    <!-- Верхняя правая звезда -->
+    <path d="M 392 140 L 397 155 L 412 160 L 397 165 L 392 180 L 387 165 L 372 160 L 387 155 Z"/>
+    
+    <!-- Нижняя левая звезда -->
+    <path d="M 100 360 L 105 375 L 120 380 L 105 385 L 100 400 L 95 385 L 80 380 L 95 375 Z"/>
+    
+    <!-- Нижняя правая звезда -->
+    <path d="M 412 360 L 417 375 L 432 380 L 417 385 L 412 400 L 407 385 L 392 380 L 407 375 Z"/>
+    
+    <!-- Маленькие искры -->
+    <circle cx="360" cy="240" r="6"/>
+    <circle cx="380" cy="280" r="4"/>
+    <circle cx="140" cy="260" r="5"/>
+  </g>
+  
+  <!-- Линии улучшения (показывают "upgrade") -->
+  <g stroke="white" stroke-width="3" fill="none" opacity="0.3">
+    <path d="M 256 120 L 256 140"/>
+    <path d="M 256 372 L 256 392"/>
+    <path d="M 120 256 L 140 256"/>
+    <path d="M 372 256 L 392 256"/>
+  </g>
+</svg>

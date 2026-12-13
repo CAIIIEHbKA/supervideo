@@ -1,0 +1,15 @@
+from PIL import Image, ImageDraw, ImageFont
+
+o = Image.open("cmp_old.png").convert("RGB")
+n = Image.open("cmp_new.png").convert("RGB")
+box = (560, 80, 880, 400)      # голова/лицо на 1440x864 (голова наклонена, центр кадра)
+F = ImageFont.truetype("arial.ttf", 22)
+zo = o.crop(box).resize((560, 640), Image.LANCZOS)
+zn = n.crop(box).resize((560, 640), Image.LANCZOS)
+canvas = Image.new("RGB", (1140, 680), (20, 20, 20))
+canvas.paste(zo, (0, 40)); canvas.paste(zn, (580, 40))
+d = ImageDraw.Draw(canvas)
+d.text((8, 10), "СТАРАЯ: x4plus + сильный шумодав + GFPGAN без фильтра", font=F, fill=(255, 120, 120))
+d.text((588, 10), "НОВАЯ: UltraSharp + авторежим лиц (фильтр)", font=F, fill=(102, 255, 178))
+canvas.save("compare_faces.png", quality=93)
+print("saved compare_faces.png")

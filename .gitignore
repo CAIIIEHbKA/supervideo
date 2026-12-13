@@ -1,0 +1,50 @@
+# Python venv
+.venv/
+__pycache__/
+*.py[cod]
+
+# внешние движки и веса — ставятся отдельно / компонентами
+tools/
+weights/
+gfpgan/
+runtime_dist/
+
+# сборка и результаты
+build/
+dist/
+work/
+out_*/
+out/
+
+# логи и отладочные файлы
+*.log
+inno_*.log
+install_check*.log
+dbg_*.txt
+diag_out.txt
+openapi_tmp.json
+
+# тестовые исходники и сравнения в корне — не часть проекта
+/*.mp4
+/*.png
+/*.jpg
+/*.jpeg
+/*.bmp
+/*.txt
+!/LICENSE.txt
+!/requirements.txt
+!/requirements-dev.txt
+!/version_info.txt
+
+# внутренние заметки
+РАЗРАБОТКА.md
+УЛУЧШЕНИЯ_*.md
+ИСПРАВЛЕНИЯ_*.md
+*.bak
+
+# IDE
+.vscode/
+.idea/
+
+# ��������� ����������� Inno Setup
+innosetup-*.exe
