@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Данное программное обеспечение использует следующие компоненты:
-
-* FFmpeg (LGPL 2.1) - https://ffmpeg.org
-* RealESRGAN (BSD 3-Clause) - https://github.com/xinntao/Real-ESRGAN
-* RIFE (MIT) - https://github.com/megvii-research/ECCV2022-RIFE  
-* GFPGAN (Apache 2.0) - https://github.com/TencentARC/GFPGAN
-* PySide6 (LGPL 3.0) - https://www.qt.io/qt-for-python
-* PyTorch (BSD) - https://pytorch.org
